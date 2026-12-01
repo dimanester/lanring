@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/win", "crates/engine", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Dmytro Nesterenko"]
+repository = "https://github.com/dimanester/lanring"
+# Internal crates of one application, not meant for crates.io.
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+# A panic anywhere ends the process. Code that handles network input must
+# therefore never panic: see the parser rules in SPEC.md.
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

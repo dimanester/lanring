@@ -1,0 +1,7 @@
+/target
+/shots/
+# Release staging (see .github/workflows/release.yml)
+/dist/
+/notes/
+# Real-LAN measurements: raw outputs stay local (they contain real MACs/IPs).
+/measure/

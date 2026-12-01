@@ -1,0 +1,18 @@
+[package]
+name = "lanring-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "LanRing scan pipeline (discovery, names, ports, titles) over a real or simulated network backend, and the headless CLI"
+
+[dependencies]
+lanring-core = { version = "0.1.0", path = "../core" }
+lanring-win = { version = "0.1.0", path = "../win" }
+serde_json = "1.0.154"
+
+[[bin]]
+name = "lanring-cli"
+path = "src/bin/lanring-cli.rs"
